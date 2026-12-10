@@ -1,39 +1,271 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html><head>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos Arduino - Laboratório Móvel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
 
+    .container {
+      width: 100%;
+      max-width: 1050px;
+    }
 
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
 
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
 
+    header h1 {
+      font-size: 2.3rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
 
+    header p {
+      font-size: 1.1rem;
+      color: #64748b;
+    }
 
-<meta content="text/html; charset=ISO-8859-1" http-equiv="content-type"><title></title></head><body><br>
-<h1>EXEMPLO:<br>
-</h1>
-<h2><br>
-</h2>
-<h1><a href="led.html" target="_blank">LED</a></h1>
-<h1><a href="botao.html" target="_blank"><span style="text-decoration: underline;">BOTAO</span></a><br>
-</h1>
+    .section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 28px;
+    }
 
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-<h1><a href="ldr.html" target="_blank">SENSOR DE LUZ LDR</a></h1>
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
 
-<h1><a href="ultrasonico.html" target="_blank">SENSOR ULTRASONICO</a></h1>
-<h1><a href="ultrasonico_tinkercard.html" target="_blank">SENSOR ULTRASONICO (TINKECARD)<br>
-</a></h1>
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background-color: #ccfbf1;
+      color: #0f766e;
+    }
 
-<h1>SENSOR DE TEMPERATURA DHT11</h1>
-<h1><a href="monitorlcd.html" target="_blank">MONITOR LCD</a></h1>
-<h1><a href="umidade_do_solo.html" target="_blank">SENSOR DE UMIDADE DO SOLO HL-69</a></h1>
-<h1><a href="ponteh.html" target="_blank">PONTE H (SEM CONTROLE DE VELOCIDADE)</a></h1>
-<h1><a href="ponteh_comcontrole.html" target="_blank">PONTE H (COM CONTROLE DE VELOCIDADE)</a></h1>
+    .badge.sensor {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
 
-<h1><a href="sensor%20de%20cor.html" target="_blank">SENSOR DE COR</a><br>
+    .badge.motor {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
 
-</h1>
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
 
+    .item-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 16px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
 
+    .item-link:hover {
+      background: #ffffff;
+      border-color: #0d9488;
+      color: #0f766e;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+    }
 
-</body></html>
+    .item-link.disabled {
+      opacity: 0.65;
+      cursor: default;
+      background: #f1f5f9;
+    }
+
+    .item-link.disabled:hover {
+      transform: none;
+      border-color: #e2e8f0;
+      color: #1e293b;
+      box-shadow: none;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: #0f766e;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .tag.tinker {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .tag.soon {
+      background: #e2e8f0;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="Robotica.htm" class="back-link">← Voltar para Robótica Educacional</a>
+
+    <header>
+      <h1>Exemplos Arduino</h1>
+      <p>Códigos, Ligações e Componentes • Laboratório Móvel</p>
+    </header>
+
+    <!-- Seção 1: Componentes Básicos -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Entradas, Saídas e Display</h2>
+        <span class="badge">Básico</span>
+      </div>
+
+      <div class="cards-grid">
+        <a href="led.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>LED</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="botao.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Botão</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="monitorlcd.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Monitor LCD</span>
+          <span class="tag">Exemplo</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Seção 2: Sensores -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Sensores</h2>
+        <span class="badge sensor">Leitura de Dados</span>
+      </div>
+
+      <div class="cards-grid">
+        <a href="ldr.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Sensor de Luz LDR</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="ultrasonico.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Sensor Ultrassônico</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="ultrasonico_tinkercard.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Sensor Ultrassônico (Tinkercad)</span>
+          <span class="tag tinker">Tinkercad</span>
+        </a>
+
+        <a href="umidade_do_solo.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Sensor de Umidade do Solo HL-69</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="sensor%20de%20cor.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Sensor de Cor</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <div class="item-link disabled">
+          <span>Sensor de Temperatura DHT11</span>
+          <span class="tag soon">Em breve</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Motores -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Motores e Ponte H</h2>
+        <span class="badge motor">Atuadores</span>
+      </div>
+
+      <div class="cards-grid">
+        <a href="ponteh.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Ponte H (Sem Controle de Velocidade)</span>
+          <span class="tag">Exemplo</span>
+        </a>
+
+        <a href="ponteh_comcontrole.html" target="_blank" rel="noopener noreferrer" class="item-link">
+          <span>Ponte H (Com Controle de Velocidade)</span>
+          <span class="tag">Exemplo</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
