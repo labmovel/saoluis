@@ -40,10 +40,10 @@
 
     .grid-apps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
       width: 100%;
-      max-width: 1050px;
+      max-width: 1150px;
     }
 
     .card {
@@ -66,16 +66,17 @@
     }
 
     .card img {
-      width: 180px;
-      height: 180px;
+      width: 100%;
+      max-width: 200px;
+      height: 160px;
       object-fit: contain;
       margin-bottom: 20px;
       border-radius: 8px;
     }
 
     .card-icon {
-      width: 180px;
-      height: 180px;
+      width: 160px;
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -87,7 +88,7 @@
     }
 
     .card h2 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: #1d4ed8;
       text-align: center;
     }
@@ -113,7 +114,13 @@
       <h2>SCRATCH</h2>
     </a>
 
-    <!-- Card 3: Links -->
+    <!-- Card 3: Open Roberta -->
+    <a href="https://lab.open-roberta.org/" target="_blank" rel="noopener noreferrer" class="card">
+      <img src="Openroberta_Full.jpeg" alt="Logo Open Roberta">
+      <h2>OPEN ROBERTA</h2>
+    </a>
+
+    <!-- Card 4: Links -->
     <a href="links.html" target="_blank" rel="noopener noreferrer" class="card">
       <div class="card-icon">🔗</div>
       <h2>LINKS</h2>
