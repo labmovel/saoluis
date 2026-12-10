@@ -1,28 +1,443 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html><head>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Ultrassônico (Tinkercad / Sem Biblioteca) — Robótica &amp; Arduino</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-code: #0f172a;
+            --bg-code-bar: #1e293b;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #00878f;
+            --accent-dark: #00666c;
+            --accent-soft: #e0f2fe;
+            --success: #10b981;
+            --border: #cbd5e1;
+            --radius: 14px;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+        }
 
-<meta content="text/html; charset=ISO-8859-1" http-equiv="content-type"><title>ldr</title></head><body><span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">float distancia;</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">void setup()	</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">{</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  pinMode (13, OUTPUT); //trig</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  pinMode (12, INPUT);  //echo</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  Serial.begin (9600);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">}</span><br style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255);">
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">void loop()</span><br style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255);">
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">{</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  digitalWrite(13, LOW);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  delay(0005);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  digitalWrite(13, HIGH);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  delay(0010);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  digitalWrite(13, LOW);  </span><br style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255);">
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  distancia = pulseIn (12, HIGH);</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  distancia = distancia/58;</span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">  Serial.println (distancia);</span><span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;"></span><br>
-<span style="color: rgb(78, 91, 97); font-family: Consolas,&quot;Courier New&quot;,monospace; font-size: 22px; font-style: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; white-space: pre; background-color: rgb(255, 255, 255); display: inline ! important; float: none;">}</span></body></html>
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #00878f 0%, #005c61 100%);
+            color: #ffffff;
+            padding: 24px 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px -5px rgba(0, 92, 97, 0.25);
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .top-info {
+            flex: 1 1 320px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            transition: background 0.2s ease, transform 0.15s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .code-card {
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.28);
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+        }
+
+        .code-header {
+            background: var(--bg-code-bar);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .dots {
+            display: inline-flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #f59e0b; }
+        .dot.green { background: #22c55e; }
+
+        .code-label {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .block-desc {
+            background: #162032;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            padding: 10px 20px;
+            border-bottom: 1px solid #263348;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            background: #00a3ad;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.97);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        .copy-btn .icon-check {
+            display: none;
+        }
+
+        .copy-btn.copied .icon-copy {
+            display: none;
+        }
+
+        .copy-btn.copied .icon-check {
+            display: inline-block;
+        }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        pre {
+            margin: 0;
+            font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #f8fafc;
+            tab-size: 2;
+        }
+
+        /* Realce de Sintaxe Arduino C++ */
+        .tok-comment  { color: #94a3b8; font-style: italic; }
+        .tok-preproc  { color: #c084fc; font-weight: 600; }
+        .tok-string   { color: #86efac; }
+        .tok-keyword  { color: #38bdf8; font-weight: 600; }
+        .tok-constant { color: #fb923c; font-weight: 600; }
+        .tok-func     { color: #facc15; }
+        .tok-type     { color: #2dd4bf; font-weight: 600; }
+        .tok-number   { color: #f472b6; }
+
+        /* Cards extras (conexões, observações e seções) */
+        .section-heading {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 28px 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 8px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .info-card h3 {
+            font-size: 1.05rem;
+            color: var(--accent-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pin-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pin-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pin-list li strong {
+            color: var(--text-main);
+            font-family: Consolas, monospace;
+        }
+
+        .pin-list li span {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            border-left: 4px solid var(--success);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 18px 20px;
+            }
+            pre {
+                font-size: 0.88rem;
+            }
+            .code-header {
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="top-bar">
+            <div class="top-info">
+                <span class="badge">Tinkercad Circuits • HC-SR04</span>
+                <h1>Sensor Ultrassônico (Tinkercad / Sem Biblioteca)</h1>
+                <p class="subtitle">Cálculo direto da distância usando pulso Trig (pino 13) e Echo (pino 12), ideal para simulação no Tinkercad.</p>
+            </div>
+            <a href="javascript:history.back()" class="back-btn" title="Voltar para a página anterior">← Voltar</a>
+        </header>
+
+        
+        <section class="code-card">
+            <div class="code-header">
+                <div class="code-title-group">
+                    <span class="dots" aria-hidden="true">
+                        <i class="dot red"></i>
+                        <i class="dot yellow"></i>
+                        <i class="dot green"></i>
+                    </span>
+                    <span class="code-label">ultrasonico_tinkercad.ino • Pulso Trig e Echo</span>
+                </div>
+                <button type="button" class="copy-btn" data-target="code-block-1" onclick="copyCode(this)">
+                    <svg class="icon-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="btn-text">Copiar código</span>
+                </button>
+            </div>
+            
+            <div class="code-body">
+                <pre><code id="code-block-1"><span class="tok-keyword">float</span> distancia;
+
+<span class="tok-keyword">void</span> <span class="tok-func">setup</span>() {
+  <span class="tok-func">pinMode</span> (<span class="tok-number">13</span>, <span class="tok-constant">OUTPUT</span>); <span class="tok-comment">//trig</span>
+  <span class="tok-func">pinMode</span> (<span class="tok-number">12</span>, <span class="tok-constant">INPUT</span>);  <span class="tok-comment">//echo</span>
+  <span class="tok-type">Serial</span>.<span class="tok-func">begin</span> (<span class="tok-number">9600</span>);
+}
+
+<span class="tok-keyword">void</span> <span class="tok-func">loop</span>() {
+  <span class="tok-func">digitalWrite</span>(<span class="tok-number">13</span>, <span class="tok-constant">LOW</span>);
+  <span class="tok-func">delay</span>(<span class="tok-number">0005</span>);
+  <span class="tok-func">digitalWrite</span>(<span class="tok-number">13</span>, <span class="tok-constant">HIGH</span>);
+  <span class="tok-func">delay</span>(<span class="tok-number">0010</span>);
+  <span class="tok-func">digitalWrite</span>(<span class="tok-number">13</span>, <span class="tok-constant">LOW</span>);
+
+  distancia = <span class="tok-func">pulseIn</span> (<span class="tok-number">12</span>, <span class="tok-constant">HIGH</span>);
+  distancia = distancia/<span class="tok-number">58</span>;
+  <span class="tok-type">Serial</span>.<span class="tok-func">println</span> (distancia);
+}</code></pre>
+            </div>
+        </section>
+        
+
+        
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Código copiado para a área de transferência!</div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        async function copyCode(button) {
+            const targetId = button.getAttribute('data-target');
+            const codeEl = document.getElementById(targetId);
+            if (!codeEl) return;
+
+            const text = codeEl.innerText;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    fallbackCopy(text);
+                }
+            } catch (err) {
+                fallbackCopy(text);
+            }
+
+            const label = button.querySelector('.btn-text');
+            const originalText = label.textContent;
+            button.classList.add('copied');
+            label.textContent = 'Copiado!';
+            showToast('Código copiado para a área de transferência!');
+
+            setTimeout(() => {
+                button.classList.remove('copied');
+                label.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
