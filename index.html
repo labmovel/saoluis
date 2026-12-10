@@ -1,106 +1,124 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html><head>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laborat贸rio M贸vel - Aplica莽玫es</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
 
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
 
+    header h1 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
 
+    header p {
+      font-size: 1.1rem;
+      color: #64748b;
+    }
 
+    .grid-apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 1050px;
+    }
 
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
 
+    .card img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
 
+    .card-icon {
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e0f2fe;
+      color: #0284c7;
+      font-size: 4rem;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
 
+    .card h2 {
+      font-size: 1.4rem;
+      color: #1d4ed8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
 
+  <header>
+    <h1>Aplicativos Cloud</h1>
+    <p>Laborat贸rio M贸vel</p>
+  </header>
 
+  <main class="grid-apps">
+    <!-- Card 1: Rob贸tica -->
+    <a href="Robotica.htm" class="card">
+      <img src="robo.jpg" alt="Acesso Rob贸tica">
+      <h2>ACESSO ROB脫TICA</h2>
+    </a>
 
+    <!-- Card 2: Scratch -->
+    <a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer" class="card">
+      <img src="logoscratch.png" alt="Logo Scratch">
+      <h2>SCRATCH</h2>
+    </a>
 
+    <!-- Card 3: Links -->
+    <a href="links.html" target="_blank" rel="noopener noreferrer" class="card">
+      <div class="card-icon">馃敆</div>
+      <h2>LINKS</h2>
+    </a>
+  </main>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<meta http-equiv="Content-Language" content="pt-br">
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><title>LABORATORIO MOVEL Aplica珲es</title>
-
-<script language="JavaScript">
-<!--
-function FP_preloadImgs() {//v1.0
- var d=document,a=arguments; if(!d.FP_imgs) d.FP_imgs=new Array();
- for(var i=0; i<a.length; i++) { d.FP_imgs[i]=new Image; d.FP_imgs[i].src=a[i]; }
-}
-
-function FP_swapImg() {//v1.0
- var doc=document,args=arguments,elm,n; doc.$imgSwaps=new Array(); for(n=2; n<args.length;
- n+=2) { elm=FP_getObjectByID(args[n]); if(elm) { doc.$imgSwaps[doc.$imgSwaps.length]=elm;
- elm.$src=elm.src; elm.src=args[n+1]; } }
-}
-
-function FP_getObjectByID(id,o) {//v1.0
- var c,el,els,f,m,n; if(!o)o=document; if(o.getElementById) el=o.getElementById(id);
- else if(o.layers) c=o.layers; else if(o.all) el=o.all[id]; if(el) return el;
- if(o.id==id || o.name==id) return o; if(o.childNodes) c=o.childNodes; if(c)
- for(n=0; n<c.length; n++) { el=FP_getObjectByID(id,c[n]); if(el) return el; }
- f=o.forms; if(f) for(n=0; n<f.length; n++) { els=f[n].elements;
- for(m=0; m<els.length; m++){ el=FP_getObjectByID(id,els[n]); if(el) return el; } }
- return null;
-}
-// -->
-</script></head><body onload="FP_preloadImgs(/*url*/'button2.jpg', /*url*/'button6.jpg')">
-
-		
-<p style="font-family: Arial;" align="left"><big>
-			</big><big>
-				</big><big>
-			</big><big>
-		</big><table style="width: 1338px; height: 95px;" border="0">
-  <tbody><tr><td height="21" width="52%"><big>
-				</big><p align="center"><big><big><b><font size="7"><big><big>
-				Aplicativos Cloud</big></big></font></b></big></big></p><big>
-      </big></td></tr></tbody>
-</table>
-
-
-		</p>
-<table style="font-family: Arial; width: 1335px; height: 246px;" border="0"><tbody><tr><td style="width: 423px;" align="center"><br>
-
-
-      <a href="Robotica.htm"><img style="border: 0px solid ; width: 351px; height: 222px;" src="robo.jpg" alt="Resultado de imagem para ROBOTICA"></a><br>
-
-				<big><big><big><big><font color="#0000ff"><b>ACESSO ROBOTICA</b></font></big></big></big></big></td>
-				<td style="width: 500px;" align="center">
-				
-				<a href="https://scratch.mit.edu/" target="_blank"><img style="width: 238px; height: 238px;" src="logoscratch.png" alt=""><br>
-      </a><big><big><big><big><big><a href="https://scratch.mit.edu/" target="_blank">SCRATCH</a></big></big></big></big></big><a href="xDoc%20Fabr%C3%ADcio/Jogos/games.html"><br>
-      </a></td>
-				<td align="center">
-				<a href="links.html" target="_blank"><big><big><big><big><big><big>LINKS</big></big></big></big></big></big></a><br>
-
-</td>
-			</tr>
-			<tr>
-<td style="width: 423px;" align="center"><br>
-
-      <a href="https://forms.office.com/r/MTFp4cPxdJ" target="_blank"><span style="font-weight: bold;"></span></a></td></tr>
-
-		</tbody></table>
-
-
-		<p style="font-family: Arial;"><a href="https://forms.office.com/r/rBUGGRZBcU" target="_blank">
-		</a></p><a style="font-family: Arial;" href="https://forms.office.com/r/rBUGGRZBcU" target="_blank">
-</a>
-<p style="font-family: Arial;"></p>
-</body></html>
+</body>
+</html>
